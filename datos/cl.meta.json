@@ -1,7 +1,7 @@
 {
  "pais": "CL",
  "esquema": 2,
- "fecha_datos": "2026-11-23",
+ "fecha_datos": "2026-11-30",
  "fuente": "MINSAL, datos.gob.cl (CC0) y © colaboradores de OpenStreetMap (ODbL)",
  "licencia": "ODbL 1.0 (https://opendatacommons.org/licenses/odbl/1-0/); ver datos/LICENCIA.md",
  "emergencia": {
@@ -44,10 +44,10 @@
   "2027-12-08",
   "2027-12-25"
  ],
- "total": 4313,
- "con_urgencia": 753,
- "con_telefono": 2523,
+ "total": 4310,
+ "con_urgencia": 750,
+ "con_telefono": 2520,
  "con_horario_osm": 124,
  "osm_unidos": 1786,
- "osm_agregados": 295
+ "osm_agregados": 298
 }
