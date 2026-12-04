@@ -25,7 +25,8 @@ jobs:
       - name: Publicar si cambió
         run: |
           # También se publica si cambiaron los festivos (cada año entra el siguiente) aunque los centros sean los mismos.
-          if cmp -s nuevo/cl.json datos/cl.json && python -c "import json,sys; a,b=(json.load(open(f,encoding='utf-8')) for f in ('nuevo/cl.meta.json','datos/cl.meta.json')); sys.exit(a.get('feriados')!=b.get('feriados'))"; then
+          # Claude 04-12: también si cambian los festivos regionales o la huella sha256 (la primera vez la meta vieja no la trae).
+          if cmp -s nuevo/cl.json datos/cl.json && python -c "import json,sys; a,b=(json.load(open(f,encoding='utf-8')) for f in ('nuevo/cl.meta.json','datos/cl.meta.json')); sys.exit(any(a.get(k)!=b.get(k) for k in ('feriados','feriados_regionales','sha256')))"; then
             echo "Sin cambios en los centros."
           else
             cp nuevo/cl.json nuevo/cl.meta.json datos/

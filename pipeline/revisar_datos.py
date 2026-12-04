@@ -19,6 +19,8 @@ def main(publicada, nueva):
         # Cambió a propósito qué entra al paquete: los totales no se pueden comparar con la versión anterior.
         print("[Revisión] Esquema nuevo ({} → {}): se publica sin comparar totales.".format(antes.get("esquema"), ahora.get("esquema")))
         return
+    if not ahora.get("sha256"):
+        sys.exit("[Revisión] No se publica: la meta nueva no trae sha256")
     problemas = []
     for clave in ("total", "con_urgencia", "con_telefono"):
         if ahora[clave] < antes[clave] * MINIMO:

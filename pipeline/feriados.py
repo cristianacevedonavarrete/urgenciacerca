@@ -41,5 +41,18 @@ def lista():
     return fechas
 
 
+# Festivos regionales de ley, de fecha fija (comunas escritas como en cl.json).
+REGIONALES = {
+    "06-07": ["Arica", "Camarones", "Putre", "General Lagos"],  # ley 20.663, región de Arica y Parinacota
+    "08-20": ["Chillán", "Chillán Viejo"],                     # ley 20.768
+}
+
+
+def regionales():
+    """{"AAAA-MM-DD": [comunas]} para este año y el siguiente."""
+    hoy = datetime.date.today()
+    return {"{}-{}".format(a, md): comunas for a in (hoy.year, hoy.year + 1) for md, comunas in REGIONALES.items()}
+
+
 if __name__ == "__main__":
     print(lista())

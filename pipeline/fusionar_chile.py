@@ -5,6 +5,7 @@ MINSAL manda; OSM solo aporta horario y teléfono que falten. Los centros OSM si
 Este es el punto de entrada del pipeline: escribe app/assets/datos/cl.json y cl.meta.json.
 """
 import json
+import hashlib
 import math
 import os
 import unicodedata
@@ -149,6 +150,8 @@ def main():
         "licencia": "ODbL 1.0 (https://opendatacommons.org/licenses/odbl/1-0/); ver datos/LICENCIA.md",
         "emergencia": {"ambulancia": "131", "bomberos": "132", "carabineros": "133"},
         "feriados": feriados.lista(),
+        "feriados_regionales": feriados.regionales(),
+        "sha256": hashlib.sha256(open(os.path.join(SALIDA, "cl.json"), "rb").read()).hexdigest(),
         "total": len(centros),
         "con_urgencia": sum(c["u"] for c in centros),
         "con_telefono": sum(1 for c in centros if c["tel"]),
