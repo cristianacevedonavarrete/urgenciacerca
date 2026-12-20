@@ -16,20 +16,22 @@ jobs:
           python-version: '3.11'
       - name: Instalar lectores de OpenStreetMap
         run: pip install osmium==4.3.2 shapely==2.2.0
-      - name: Bajar MINSAL y OpenStreetMap (extracto de Geofabrik)
+      - name: Bajar MINSAL y OpenStreetMap (extracto de Geofabrik) y revisar el paquete
         run: |
-          mkdir -p nuevo
-          SALIDA_DATOS="$PWD/nuevo" OSM_RESPALDO="$PWD/datos/osm_cl.json" python pipeline/fusionar_chile.py
+          # La salida va en pipeline/nuevo para que el control encuentre pipeline/cache (los registros MINSAL).
+          # DATOS_VIVOS es lo publicado: el control compara el paquete nuevo con él y se detiene si algo grave falta.
+          mkdir -p pipeline/nuevo
+          DATOS_VIVOS="$PWD/datos/cl.json" SALIDA_DATOS="$PWD/pipeline/nuevo" OSM_RESPALDO="$PWD/datos/osm_cl.json" python pipeline/fusionar_chile.py
       - name: Revisar contra lo publicado
-        run: python pipeline/revisar_datos.py datos/cl.meta.json nuevo/cl.meta.json
+        run: python pipeline/revisar_datos.py datos/cl.meta.json pipeline/nuevo/cl.meta.json
       - name: Publicar si cambió
         run: |
           # También se publica si cambiaron los festivos (cada año entra el siguiente) aunque los centros sean los mismos.
           # Claude 04-12: también si cambian los festivos regionales o la huella sha256 (la primera vez la meta vieja no la trae).
-          if cmp -s nuevo/cl.json datos/cl.json && python -c "import json,sys; a,b=(json.load(open(f,encoding='utf-8')) for f in ('nuevo/cl.meta.json','datos/cl.meta.json')); sys.exit(any(a.get(k)!=b.get(k) for k in ('feriados','feriados_regionales','sha256')))"; then
+          if cmp -s pipeline/nuevo/cl.json datos/cl.json && python -c "import json,sys; a,b=(json.load(open(f,encoding='utf-8')) for f in ('pipeline/nuevo/cl.meta.json','datos/cl.meta.json')); sys.exit(any(a.get(k)!=b.get(k) for k in ('feriados','feriados_regionales','sha256')))"; then
             echo "Sin cambios en los centros."
           else
-            cp nuevo/cl.json nuevo/cl.meta.json datos/
+            cp pipeline/nuevo/cl.json pipeline/nuevo/cl.meta.json datos/
           fi
           # Marca de revisión: además evita que GitHub apague la tarea tras 60 días sin actividad.
           date -u +%F > datos/revisado.txt
@@ -41,3 +43,9 @@ jobs:
           # (falló así el 2026-11-07 a las 9:46).
           git pull --rebase origin main
           git push
+      - name: Avisar urgencias abiertas que no entraron
+        run: |
+          # Siempre hay centros de urgencia fuera (mal ubicados, sin coordenadas): es un aviso, no una falla.
+          if [ -s pipeline/nuevo/alertas.txt ]; then
+            while IFS= read -r linea; do echo "::warning::$linea"; done < pipeline/nuevo/alertas.txt
+          fi
