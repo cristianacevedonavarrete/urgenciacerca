@@ -1,0 +1,117 @@
+{
+ "_leeme": "Horarios oficiales de urgencias leídos a mano en la página pública del servicio (no automático). Clave = código MINSAL. «h» va en formato opening_hours de OSM. Claude, 2026-12-19.",
+ "centros": {
+  "118810": {
+   "nombre": "SAPU Juan Soto Fernández",
+   "h": "Mo-Th 17:00-24:00; Fr 16:00-24:00; Sa,Su 08:00-24:00",
+   "fuente": "https://urgencias.dssc.cl/consulta/directorio",
+   "leido": "2026-12-19",
+   "nota": "Lunes a jueves 17-24, viernes 16-24, sábado, domingo y festivos 08-24."
+  },
+  "118817": {
+   "nombre": "SAPU Santa Sabina",
+   "h": "Mo-Th 17:00-24:00; Fr 16:00-24:00; Sa,Su 08:00-24:00",
+   "fuente": "https://urgencias.dssc.cl/consulta/directorio",
+   "leido": "2026-12-19",
+   "nota": "Lunes a jueves 17-24, viernes 16-24, sábado, domingo y festivos 08-24."
+  },
+  "201078": {
+   "nombre": "SAPU O'Higgins",
+   "h": "Mo-Th 17:00-24:00; Fr 16:00-24:00; Sa,Su 08:00-24:00",
+   "fuente": "https://urgencias.dssc.cl/consulta/directorio",
+   "leido": "2026-12-19",
+   "nota": "Lunes a jueves 17-24, viernes 16-24, sábado, domingo y festivos 08-24. El horario de OpenStreetMap (Mo-Fr 08-20, Sa 09-13) era el del consultorio y la dejaba «cerrada» de noche."
+  },
+  "118809": {
+   "nombre": "SAPU Lorenzo Arenas",
+   "h": "Mo-Th 17:00-24:00; Fr 16:00-24:00; Sa,Su 08:00-24:00",
+   "fuente": "https://urgencias.dssc.cl/consulta/directorio",
+   "leido": "2026-12-19",
+   "nota": "Lunes a jueves 17-24, viernes 16-24, sábado, domingo y festivos 08-24."
+  },
+  "118814": {
+   "nombre": "SAPU Leonera",
+   "h": "Mo-Th 17:00-24:00; Fr 16:00-24:00; Sa,Su 08:00-24:00",
+   "fuente": "https://urgencias.dssc.cl/consulta/directorio",
+   "leido": "2026-12-19",
+   "nota": "Lunes a jueves 17-24, viernes 16-24, sábado, domingo y festivos 08-24."
+  },
+  "118818": {
+   "nombre": "SAPU Lomas Coloradas",
+   "h": "Mo-Th 17:00-24:00; Fr 16:00-24:00; Sa,Su 08:00-24:00",
+   "fuente": "https://urgencias.dssc.cl/consulta/directorio",
+   "leido": "2026-12-19",
+   "nota": "Lunes a jueves 17-24, viernes 16-24, sábado, domingo y festivos 08-24."
+  },
+  "118813": {
+   "nombre": "SAPU Yobilo",
+   "h": "Mo-Th 17:00-24:00; Fr 16:00-24:00; Sa,Su 08:00-24:00",
+   "fuente": "https://urgencias.dssc.cl/consulta/directorio",
+   "leido": "2026-12-19",
+   "nota": "Lunes a jueves 17-24, viernes 16-24, sábado, domingo y festivos 08-24."
+  },
+  "200920": {
+   "nombre": "SAR Boca Sur",
+   "h": "Mo 00:00-08:00; Mo-Th 17:00-08:00; Fr 16:00-08:00; Sa,Su 00:00-24:00",
+   "fuente": "https://urgencias.dssc.cl/consulta/directorio",
+   "leido": "2026-12-19",
+   "nota": "Lunes a jueves 17-08, viernes 16-08, sábado, domingo y festivos 24 h continuas. La regla «Mo 00:00-08:00» (madrugada del lunes) no está escrita en la página: es la de la norma por tipo."
+  },
+  "200581": {
+   "nombre": "SAR San Pedro de la Paz",
+   "h": "Mo 00:00-08:00; Mo-Th 17:00-08:00; Fr 16:00-08:00; Sa,Su 00:00-24:00",
+   "fuente": "https://urgencias.dssc.cl/consulta/directorio",
+   "leido": "2026-12-19",
+   "nota": "Lunes a jueves 17-08, viernes 16-08, sábado, domingo y festivos 24 h continuas. La regla «Mo 00:00-08:00» (madrugada del lunes) no está escrita en la página: es la de la norma por tipo."
+  },
+  "201140": {
+   "nombre": "SAR Carlos Pinto Fierro",
+   "h": "Mo 00:00-08:00; Mo-Th 17:00-08:00; Fr 16:00-08:00; Sa,Su 00:00-24:00",
+   "fuente": "https://urgencias.dssc.cl/consulta/directorio",
+   "leido": "2026-12-19",
+   "nota": "Lunes a jueves 17-08, viernes 16-08, sábado, domingo y festivos 24 h continuas. La regla «Mo 00:00-08:00» (madrugada del lunes) no está escrita en la página: es la de la norma por tipo."
+  },
+  "200077": {
+   "nombre": "SAR Juan Cartes Arias",
+   "h": "Mo 00:00-08:00; Mo-Th 17:00-08:00; Fr 16:00-08:00; Sa,Su 00:00-24:00",
+   "fuente": "https://urgencias.dssc.cl/consulta/directorio",
+   "leido": "2026-12-19",
+   "nota": "Lunes a jueves 17-08, viernes 16-08, sábado, domingo y festivos 24 h continuas. La regla «Mo 00:00-08:00» (madrugada del lunes) no está escrita en la página: es la de la norma por tipo."
+  },
+  "118806": {
+   "nombre": "SAR Tucapel (ex SAPU)",
+   "h": "24/7",
+   "fuente": "https://urgencias.dssc.cl/consulta/directorio",
+   "leido": "2026-12-19",
+   "nota": "La página oficial dice 24 horas, 7 días a la semana."
+  },
+  "200580": {
+   "nombre": "SAR Chiguayante",
+   "h": "24/7",
+   "fuente": "https://urgencias.dssc.cl/consulta/directorio",
+   "leido": "2026-12-19",
+   "nota": "La página oficial dice 24 horas, 7 días a la semana."
+  },
+  "118826": {
+   "nombre": "SAPU Hualqui",
+   "h": "24/7",
+   "fuente": "https://urgencias.dssc.cl/consulta/directorio",
+   "leido": "2026-12-19",
+   "nota": "La página oficial dice 24 horas, 7 días a la semana."
+  },
+  "118812": {
+   "nombre": "SAPU Lagunillas",
+   "h": "24/7",
+   "fuente": "https://urgencias.dssc.cl/consulta/directorio",
+   "leido": "2026-12-19",
+   "nota": "La página oficial dice 24 horas, 7 días a la semana."
+  },
+  "126801": {
+   "nombre": "SAR Dr. Juan Damianovic",
+   "h": "24/7",
+   "fuente": "https://www.urgenciasaps.cl/",
+   "leido": "2026-12-19",
+   "nota": "La página oficial dice 24 horas, 7 días a la semana."
+  }
+ }
+}
