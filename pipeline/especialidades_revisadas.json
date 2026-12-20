@@ -1,0 +1,16 @@
+{
+ "108105": {
+  "nombre": "Hospital Psiquiátrico Dr. Philippe Pinel (Putaendo)",
+  "decision": "excluir",
+  "fuente": "https://www.serviciodesaludaconcagua.cl/index.php/como-me-atiendo/red-de-urgencia/68-estaciones-medico-rurales-12",
+  "fecha": "2026-12-19",
+  "nota": "Servicio de urgencia de especialidad psiquiátrica (salud mental, mayores de 15 años), no urgencia general. El MINSAL lo marca UEH. Sigue en el directorio con u=0."
+ },
+ "119200": {
+  "nombre": "Hospital Clínico del Instituto de Seguridad del Trabajo (Talcahuano)",
+  "decision": "mantener",
+  "fuente": "https://ist.cl/centros-de-salud/hospital-clinico-ist-talcahuano/",
+  "fecha": "2026-12-19",
+  "nota": "La página oficial del IST lista urgencia las 24 horas (fono (41) 258 3771). Hospital de mutualidad (pub=0): las reglas de quién puede atenderse no figuran en la fuente; no se decide aquí."
+ }
+}
