@@ -6,13 +6,16 @@ Este es el punto de entrada del pipeline: escribe app/assets/datos/cl.json y cl.
 """
 import json
 import hashlib
+import glob
 import math
 import os
+import sys
 import unicodedata
 
 import feriados
 import minsal_chile
 import osm_chile
+import verificar_paquete
 
 SALIDA = minsal_chile.SALIDA
 # Coordenadas del MINSAL en otra región (auditoría del 2026-11-07): fuera hasta que el MINSAL las corrija.
@@ -43,12 +46,17 @@ def celda(lat, lon):
     return (int(lat * 100), int(lon * 100))  # ~1 km
 
 
+def unir_horario_osm(centro, horario_osm):
+    if centro["u"] == 0 and not centro["h"] and horario_osm:
+        centro["h"] = horario_osm
+
+
 def main():
     registros, fecha = minsal_chile.descargar()
     centros = minsal_chile.transformar(registros)
     for c in centros:
         c["src"] = "m"
-        c["h"] = ""
+        c["h"] = c.get("h", "")
     rejilla = {}
     for i, c in enumerate(centros):
         rejilla.setdefault(celda(c["lat"], c["lon"]), []).append(i)
@@ -67,8 +75,7 @@ def main():
         tel = minsal_chile.telefono(o["tel"])
         if mejor is not None:
             c = centros[mejor]
-            if not c["h"] and o["horario"]:
-                c["h"] = o["horario"]
+            unir_horario_osm(c, o["horario"])
             if not c["tel"] and tel:
                 c["tel"] = tel
             elif tel and tel != c["tel"]:
@@ -138,8 +145,34 @@ def main():
             if c["u"]:
                 lejos.append(c)
     centros = [c for c in centros if c not in lejos]
+    for c in lejos:
+        if c["u"]:
+            minsal_chile.FUERA.append({"codigo": "", "nombre": c["n"], "comuna": c["com"],
+                                       "motivo": "mal ubicada (a más de 150 km de su comuna)"})
 
+    vivo_ruta = os.environ.get("DATOS_VIVOS") or os.path.join(SALIDA, "cl.json")
+    vivo = None
+    if os.path.exists(vivo_ruta):
+        with open(vivo_ruta, encoding="utf-8") as f:
+            vivo = json.load(f)
+    if vivo is not None:
+        caches = sorted(glob.glob(os.path.join(os.path.dirname(SALIDA), "cache", "minsal_*.json")))
+        registros = []
+        if caches:
+            with open(caches[-1], encoding="utf-8") as f:
+                registros = json.load(f)
+        problemas = verificar_paquete.problemas(centros, vivo, registros)
+        if problemas:
+            for p in problemas:
+                print(p)
+            sys.exit(1)
+    if vivo is not None:
+        with open(os.path.join(SALIDA, "diferencias.txt"), "w", encoding="utf-8") as f:
+            for linea in verificar_paquete.diferencias(centros, vivo):
+                f.write(linea + "\n")
     os.makedirs(SALIDA, exist_ok=True)
+    with open(os.path.join(SALIDA, "urgencias_fuera.json"), "w", encoding="utf-8") as f:
+        json.dump(minsal_chile.FUERA, f, ensure_ascii=False, indent=1)
     with open(os.path.join(SALIDA, "cl.json"), "w", encoding="utf-8") as f:
         json.dump(centros, f, ensure_ascii=False, separators=(",", ":"))
     meta = {
