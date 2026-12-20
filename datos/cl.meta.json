@@ -1,7 +1,7 @@
 {
  "pais": "CL",
  "esquema": 2,
- "fecha_datos": "2026-12-15",
+ "fecha_datos": "2026-12-20",
  "fuente": "MINSAL, datos.gob.cl (CC0) y © colaboradores de OpenStreetMap (ODbL)",
  "licencia": "ODbL 1.0 (https://opendatacommons.org/licenses/odbl/1-0/); ver datos/LICENCIA.md",
  "emergencia": {
@@ -66,11 +66,11 @@
    "Chillán Viejo"
   ]
  },
- "sha256": "510578b93e6d48a404cde9f54a6a175596a437c456bd5b1ac8ca78b2b98cd399",
- "total": 4311,
- "con_urgencia": 750,
- "con_telefono": 2520,
- "con_horario_osm": 124,
- "osm_unidos": 1788,
- "osm_agregados": 299
+ "sha256": "4e1d4993eda8bdaa8878c4233466178575bf18dbd0a775979edf0c8a0cb56de0",
+ "total": 4329,
+ "con_urgencia": 768,
+ "con_telefono": 2538,
+ "con_horario_osm": 92,
+ "osm_unidos": 1789,
+ "osm_agregados": 298
 }
