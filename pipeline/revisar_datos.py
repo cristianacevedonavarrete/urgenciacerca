@@ -5,12 +5,38 @@ Falla (y GitHub avisa por correo) si el paquete nuevo trae muchos centros menos:
 del MINSAL o de OpenStreetMap, y es mejor dejar los datos de la semana anterior.
 """
 import json
+import os
 import sys
 
 MINIMO = 0.9  # el nuevo debe tener al menos el 90 % de lo publicado
 
 
+def informar(publicada, nueva):
+    """Nombra las urgencias que entran, salen o quedan fuera. No frena: deja alertas.txt junto al paquete nuevo."""
+    def leer(meta, archivo):
+        ruta = os.path.join(os.path.dirname(meta), archivo)
+        if not os.path.exists(ruta):
+            return None
+        with open(ruta, encoding="utf-8") as f:
+            return json.load(f)
+
+    antes, ahora = leer(publicada, "cl.json"), leer(nueva, "cl.json")
+    if antes is not None and ahora is not None:
+        a = {(c["n"], c["com"]) for c in antes if c.get("u")}
+        b = {(c["n"], c["com"]) for c in ahora if c.get("u")}
+        for titulo, grupo in (("entra", b - a), ("sale", a - b)):
+            for n, com in sorted(grupo, key=lambda x: (x[1], x[0])):
+                print("[Revisión] Urgencia que {}: {} ({})".format(titulo, n, com))
+    lineas = ["Urgencia abierta fuera del paquete: {nombre} ({comuna}): {motivo}".format(**x)
+              for x in leer(nueva, "urgencias_fuera.json") or []]
+    for linea in lineas:
+        print("[Revisión] " + linea)
+    with open(os.path.join(os.path.dirname(nueva), "alertas.txt"), "w", encoding="utf-8") as f:
+        f.write("".join(x + "\n" for x in lineas))
+
+
 def main(publicada, nueva):
+    informar(publicada, nueva)
     with open(publicada, encoding="utf-8") as f:
         antes = json.load(f)
     with open(nueva, encoding="utf-8") as f:
